@@ -21,7 +21,7 @@ interface TrackFormProps {
 const musicGenres = [
   'Pop', 'Rock', 'Hip Hop', 'R&B', 'Country', 'Jazz', 'Blues', 'Classical',
   'Electronic', 'EDM', 'Folk', 'Reggae', 'Punk', 'Metal', 'Alternative',
-  'Indie', 'Soul', 'Funk', 'Gospel', 'World', 'Latin', 'Ambient', 'Other'
+  'Indie  ', 'Soul', 'Funk', 'Gospel', 'World', 'Latin', 'Ambient', 'Other'
 ];
 
 export default function TrackForm({ onSuccess, onCancel }: TrackFormProps) {
@@ -307,9 +307,10 @@ export default function TrackForm({ onSuccess, onCancel }: TrackFormProps) {
             onChange={handleInputChange}
             min={today}
             max={maxDateString}
-            className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-colors ${
-              errors.releaseDate ? 'border-red-300 bg-red-50' : 'border-gray-300'
+            className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-colors text-white ${
+              errors.releaseDate ? 'border-red-300 bg-red-50' : 'border-gray-300 bg-white'
             }`}
+            style={{ colorScheme: 'dark' }}
             disabled={isSubmitting}
           />
           {errors.releaseDate && (
@@ -322,7 +323,7 @@ export default function TrackForm({ onSuccess, onCancel }: TrackFormProps) {
 
         {/* Genre */}
         <div>
-          <label htmlFor="genre" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="genre" className="block text-sm font-medium text-white mb-2">
             Genre *
           </label>
           <select
@@ -330,12 +331,11 @@ export default function TrackForm({ onSuccess, onCancel }: TrackFormProps) {
             name="genre"
             value={formData.genre}
             onChange={handleInputChange}
-            className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-colors ${
+            className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-colors bg-black bg-opacity-25 text-white ${
               errors.genre ? 'border-red-300 bg-red-50' : 'border-gray-300'
             }`}
             disabled={isSubmitting}
           >
-            <option value="">Select a genre</option>
             {musicGenres.map((genre) => (
               <option key={genre} value={genre}>
                 {genre}

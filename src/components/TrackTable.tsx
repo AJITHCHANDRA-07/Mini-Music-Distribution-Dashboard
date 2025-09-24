@@ -131,7 +131,7 @@ export default function TrackTable({ tracks, isLoading }: TrackTableProps) {
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
             {filteredTracks.map((track) => (
-              <tr key={track.id} className="hover:bg-gray-50 transition-colors">
+              <tr key={track.id} className="hover:bg-gray-50/50 transition-colors">
                 <td className="px-6 py-4 whitespace-nowrap">
                   <img
                     src={track.image}
